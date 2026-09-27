@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "deploy": "bun run build && wrangler deploy",
-    "preview": "bun run build && wrangler dev"
+    "preview": "astro preview"
   },
   "devDependencies": {
     "@types/bun": "latest"
@@ -18,7 +17,6 @@
     "@astrojs/svelte": "^9.0.1",
     "astro": "^7.3.1",
     "svelte": "^5.57.0",
-    "we-blog": "github:Ank-red/we-blog",
-    "wrangler": "^4.142.0"
+    "we-blog": "github:Ank-red/we-blog"
   }
 }

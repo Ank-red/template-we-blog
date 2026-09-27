@@ -17,6 +17,6 @@
     "@astrojs/svelte": "^9.0.1",
     "astro": "^7.3.1",
     "svelte": "^5.57.0",
-    "we-blog": "workspace:*"
+    "we-blog": "github:Ank-red/we-blog"
   }
 }

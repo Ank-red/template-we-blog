@@ -1,14 +1,13 @@
 ---
 import { getCollection, render } from "astro:content";
+import { getArticleList, getArticlePaths } from "we-blog";
 
 // 1. articleコレクション内の全記事を取得して、それぞれのURL（パス）を生成する
-export async function getStaticPaths() {
-  const articles = await getCollection("article");
-  return articles.map((article) => ({
-    params: { article: article.id }, // Markdownのファイル名がidになる
-    props: { article },
-  }));
-}
+// export async function getStaticPaths() {
+//   return getArticlePaths();
+// }
+
+export const getStaticPaths = getArticlePaths;
 
 // 2. アクセスされたURLに一致する記事データを受け取る
 const { article } = Astro.props;

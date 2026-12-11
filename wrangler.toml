@@ -1,5 +1,4 @@
-name = "we-blog-template"
-compatibility_date = "2026-09-28"
-
-[assets]
-directory = "./dist"
+# Cloudflare Pages の設定（`bun run build` の出力先 ./dist をそのまま配信する）
+name = "template-we-blog"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./dist"

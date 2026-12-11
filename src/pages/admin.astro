@@ -1,14 +1,28 @@
 ---
-// CMSディレクトリからSvelteコンポーネントをインポート
-import { Dashboard } from "we-blog";
+import { Dashboard } from "@ankred/we-blog";
+import { cmsRepoConfig, siteMeta } from "../site.config.ts";
 ---
 
+<!doctype html>
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <title>管理画面 | we-blog</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>管理画面 | {siteMeta.title}</title>
   </head>
   <body>
-    <Dashboard client:only="svelte" />
+    <Dashboard
+      client:only="svelte"
+      repoConfig={cmsRepoConfig}
+      siteThemePath="content/site-theme.json"
+    />
+    <script>
+      import "beercss";
+      import "material-dynamic-colors";
+    </script>
   </body>
 </html>

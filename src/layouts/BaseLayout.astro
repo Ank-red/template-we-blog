@@ -1,0 +1,74 @@
+---
+import "beercss/dist/cdn/beer.min.css";
+import {
+  buildReaderThemeInitScript,
+  buildSeoMeta,
+  normalizeSiteThemeConfig,
+  type WeBlogArticleEntry,
+  type WeBlogSiteThemeConfig,
+} from "@ankred/we-blog/core";
+import { SiteShell } from "@ankred/we-blog";
+import siteThemeConfig from "../../content/site-theme.json";
+import { copyright, navLinks, rssPath, siteMeta } from "../site.config.ts";
+
+interface Props {
+  /** ページ固有のタイトル（省略時はサイト名のみ） */
+  title?: string;
+  /** 記事ページの場合はその記事（OGP・構造化データに使う） */
+  article?: WeBlogArticleEntry;
+}
+
+const { title, article } = Astro.props;
+const seo = buildSeoMeta(siteMeta, article);
+const pageTitle = title && !article ? `${title} | ${siteMeta.title}` : seo.title;
+// JSON の値はそのまま信用せず、正規化して不正な値を既定値に置き換える
+const siteTheme = normalizeSiteThemeConfig(
+  siteThemeConfig as Partial<WeBlogSiteThemeConfig>,
+);
+const readerThemeInitScript = buildReaderThemeInitScript({
+  defaultMode: siteTheme.mode,
+});
+---
+
+<!doctype html>
+<html lang={siteMeta.language ?? "ja"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>{pageTitle}</title>
+    <meta name="description" content={seo.description} />
+    {seo.canonicalUrl && <link rel="canonical" href={seo.canonicalUrl} />}
+    <meta property="og:type" content={seo.ogType} />
+    <meta property="og:title" content={seo.ogTitle} />
+    <meta property="og:description" content={seo.ogDescription} />
+    <meta property="og:url" content={seo.ogUrl} />
+    <meta property="og:site_name" content={seo.ogSiteName} />
+    {seo.ogImage && <meta property="og:image" content={seo.ogImage} />}
+    <meta name="twitter:card" content={seo.twitterCard} />
+    {seo.twitterSite && <meta name="twitter:site" content={seo.twitterSite} />}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={siteMeta.title}
+      href={rssPath}
+    />
+    <script is:inline set:html={readerThemeInitScript} />
+    <script type="application/ld+json" set:html={seo.jsonLdJson} />
+  </head>
+  <body>
+    <SiteShell
+      client:load
+      {siteMeta}
+      {siteTheme}
+      {navLinks}
+      {copyright}
+      rssHref={rssPath}
+      currentPath={Astro.url.pathname}
+    >
+      <slot />
+    </SiteShell>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+---
+import { TagList } from "@ankred/we-blog";
+import { getArticleList } from "@ankred/we-blog/astro";
+import { getAllTags } from "@ankred/we-blog/core";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const tags = getAllTags(await getArticleList());
+---
+
+<BaseLayout title="タグ">
+  <h5>タグ</h5>
+  <TagList {tags} basePath="/tags" label="タグ一覧" />
+</BaseLayout>

@@ -1,36 +1,29 @@
 ---
-import { getCollection, render } from "astro:content";
-import { getArticleList, getArticlePaths } from "we-blog";
-
-// 1. articleコレクション内の全記事を取得して、それぞれのURL（パス）を生成する
-// export async function getStaticPaths() {
-//   return getArticlePaths();
-// }
+import { ArticleDetailView } from "@ankred/we-blog";
+import { getArticleList, getArticlePaths } from "@ankred/we-blog/astro";
+import { getAdjacentPosts, getRelatedArticles } from "@ankred/we-blog/core";
+import { render, type CollectionEntry } from "astro:content";
+import siteThemeConfig from "../../../content/site-theme.json";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = getArticlePaths;
 
-// 2. アクセスされたURLに一致する記事データを受け取る
 const { article } = Astro.props;
-
-// 3. Markdown本文をHTMLとして出力できるコンポーネント（Content）に変換する
-const { Content } = await render(article);
+const articles = await getArticleList();
+const adjacent = getAdjacentPosts(articles, article.id);
+const relatedArticles = getRelatedArticles(articles, article.id, 3);
+const { Content } = await render(article as CollectionEntry<"article">);
 ---
 
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <title>{article.data.title} | we-blog</title>
-  </head>
-  <body>
-    <h1>{article.data.title}</h1>
-    <p>公開日: {article.data.date}</p>
-    <hr />
-
-    <article>
-      <Content />
-    </article>
-
-    <hr />
-    <a href="/">トップページに戻る</a>
-  </body>
-</html>
+<BaseLayout {article}>
+  <ArticleDetailView
+    {article}
+    {adjacent}
+    {relatedArticles}
+    articleBasePath="/article"
+    tagBasePath="/tags"
+    enableMicroformats={siteThemeConfig.enableMicroformats !== false}
+  >
+    <Content />
+  </ArticleDetailView>
+</BaseLayout>

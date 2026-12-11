@@ -1,36 +1,26 @@
-# dependencies (bun install)
-node_modules
-.bun
+# 依存関係・ビルド成果物
+node_modules/
+dist/
+.astro/
+.wrangler/
 
-# output
-out
-dist
-*.tgz
+# Worktree・ローカル一時領域
+.worktrees/
 
-# code coverage
-coverage
-*.lcov
-
-# logs
-logs
-_.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
-
-# dotenv environment variable files
+# 環境変数・機密ファイル
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
+.dev.vars*
+*.local
+*.local.json
 
-# caches
-.astro
-.eslintcache
-.cache
-*.tsbuildinfo
+# ログ・AI コンテキスト出力
+*.log
+context*.md
 
-# IntelliJ based IDEs
-.idea
-
-# Finder (MacOS) folder config
+# OS・エディタ設定
 .DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

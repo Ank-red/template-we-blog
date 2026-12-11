@@ -1,22 +1,56 @@
 {
-  "name": "we-blog_template",
-  "type": "module",
+  "name": "template-we-blog",
+  "appTitle": "We-Blog Template",
   "private": true,
+  "version": "1.0.0-pre.1",
+  "type": "module",
+  "description": "We-Blog（@ankred/we-blog）で静的ブログを始めるための Astro テンプレート",
+  "author": {
+    "name": "ANKRED",
+    "url": "https://ank.red"
+  },
+  "homepage": "https://github.com/Ank-red/template-we-blog",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ank-red/template-we-blog.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ank-red/template-we-blog/issues"
+  },
+  "license": "GPL-3.0-only",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "dev": "bun --bun astro dev",
+    "build": "bun --bun astro build",
+    "preview": "bun --bun astro preview",
+    "check": "bun --bun astro check && bun fmt",
+    "check:ci": "bun --bun astro check && bun fmt --check",
+    "test": "bun test",
+    "update": "ank-update",
+    "changelog": "ank-changelog",
+    "release:patch": "ank-release patch",
+    "release:minor": "ank-release minor",
+    "release:major": "ank-release major",
+    "release:pre": "ank-release pre",
+    "release:r": "ank-release release"
   },
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^6.0.3"
+  "toolkitDev": {
+    "release": {
+      "changelogFile": "README/CHANGELOG.md"
+    }
   },
   "dependencies": {
-    "@astrojs/svelte": "^9.0.1",
-    "astro": "^7.3.1",
-    "svelte": "^5.57.0",
-    "we-blog": "workspace:*"
+    "@ankred/we-blog": "github:Ank-red/we-blog#prime",
+    "@astrojs/svelte": "^9.1.7",
+    "astro": "^7.5.0",
+    "beercss": "^5.0.3",
+    "material-dynamic-colors": "^1.2.0",
+    "svelte": "^5.60.2"
+  },
+  "devDependencies": {
+    "@ankred/toolkit-dev": "github:Ank-red/toolkit-dev#prime",
+    "@astrojs/check": "^0.9.12",
+    "@types/bun": "^1.4.5",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.173.1"
   }
 }

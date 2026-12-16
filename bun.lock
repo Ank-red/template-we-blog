@@ -13,7 +13,7 @@
         "svelte": "^5.61.1",
       },
       "devDependencies": {
-        "@ankred/toolkit-dev": "^1.1.0",
+        "@ankred/toolkit-dev": "^1.2.0",
         "@astrojs/check": "^0.9.12",
         "@types/bun": "^1.4.5",
         "typescript": "^6.0.3",
@@ -22,7 +22,7 @@
     },
   },
   "packages": {
-    "@ankred/toolkit-dev": ["@ankred/toolkit-dev@1.1.0", "", { "bin": { "ank-dev": "cli.ts", "ank-context": "src/context.ts", "ank-release": "src/release.ts", "toolkit-dev": "cli.ts", "ank-changelog": "src/changelog.ts", "ank-ci-release": "src/ciRelease.ts", "ank-release-notes": "src/releaseNotes.ts" } }, "sha512-h2cR/zdbb08Lt+h5i7hrySOCB7Nco35uq1QK08CBaqxjBbJsOgqGf/7kK/F2n4Ytmwq3QjpSv7IjXn+kxhMKCQ=="],
+    "@ankred/toolkit-dev": ["@ankred/toolkit-dev@1.2.0", "", { "bin": { "ank-dev": "cli.ts", "ank-context": "src/context.ts", "ank-release": "src/release.ts", "toolkit-dev": "cli.ts", "ank-changelog": "src/changelog.ts", "ank-ci-release": "src/ciRelease.ts", "ank-release-notes": "src/releaseNotes.ts" } }, "sha512-0WAVrD4s8H6xjFw0Ab+kil9gUYSJ900R5ki17VxQ/i1wTXlxcOsW4SbbMvFDAobBt2pny76/F2L3wBCj8fZm4A=="],
 
     "@ankred/we-blog": ["@ankred/we-blog@github:Ank-red/we-blog#2e369c9", { "dependencies": { "beercss": "^5.0.3" }, "peerDependencies": { "@astrojs/svelte": "^9.1.6", "astro": "^7.5.2", "svelte": "^5.61.1", "typescript": "^6.0.3" } }, "Ank-red-we-blog-2e369c9", "sha512-A/qsqRa3fsXLv11bB0E2MVC9vxCdoEkt94ceMwwv/Mym5eCPzFcXL9XWWQ6S9GQCxVpSKgbN+LM9+MSJmrx/Zw=="],
 

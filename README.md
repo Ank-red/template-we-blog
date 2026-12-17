@@ -63,7 +63,7 @@ Secrets が未設定の間は配備をスキップします。
 | `bun run dev`         | 開発サーバーを起動する               |
 | `bun run build`       | `dist/` へ静的サイトを出力する       |
 | `bun run preview`     | 出力したサイトを手元で確認する       |
-| `bun run check`    | 型チェックと書式チェック             |
+| `bun run check`       | 型チェックと自動整形                 |
 | `bun test`            | テスト                               |
 | `bun run release:pre` | プレリリース版へバージョンを更新する |
 

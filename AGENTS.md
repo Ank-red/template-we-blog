@@ -20,12 +20,12 @@
 
 ## 3. ブランチ・コミット・リリース
 
-- **1 変更 1 ブランチ 1 PR**: `prime` ブランチへの直接コミット／直接 push を禁止し、目的別の作業ブランチ（`add/*`, `change/*`, `fix/*`, `remove/*`, `dev/*`）から `gh pr create --base prime` で Pull Request を提出する。
+- **ブランチ運用**: `prime` ブランチへの直接コミット／直接 push を禁止する。日常の開発・修正は `develop` ブランチへ集約し、全検証ゲート通過後に `origin/develop` へ push する。完成後に司令の指示で `develop` → `prime` の Pull Request を発行する。
 - コミット接頭辞は `Add:` / `Change:` / `Fix:` / `Remove:` / `Dev:` の 5 種のみを使用し、使う人から見た変化で選ぶ。
   - `Add:` / `Change:` / `Fix:` / `Remove:` の 1 行目には関数名・ファイル名・技術用語を書かず、使う人から見た変化を平易な日本語で書く。
   - 使う人から見た挙動が変わらない変更（依存更新・CI・規約・バージョン更新）は `Dev:` とする。
-- 内部パッケージ `@ankred/we-blog` / `@ankred/toolkit-dev` は `#prime` 参照を維持する。
-- プレリリース更新は作業ブランチ上で `bun run release:pre -- --no-push` を実行して PR に同梱し、`prime` マージ後に `.github/workflows/release.yml` が自動でタグ作成・Pre-release 公開を行う。
+- 公開済み共通基盤（`@ankred/toolkit-dev` 等）は公式レジストリの SemVer 範囲指定を標準とし、未公開・プレリリース段階の内部依存（`@ankred/we-blog` 等）のみ `#prime` ブランチ追従とする。
+- バージョンバンプ・リリース処理は司令（人間）が実施する。CI／リリースは単一の `.github/workflows/ci.yml` と `ank-dev ci-release` に集約する。
 - 本番配備は安定版タグ（`vX.Y.Z`）push 時のみ行い、`prime` への push はプレビュー配備とする（`.github/workflows/deploy.yml`）。
 
 ## 4. 検証ゲート（PR 提出前に必須実行）

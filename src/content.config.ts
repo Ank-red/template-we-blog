@@ -20,4 +20,5 @@ const article = defineCollection({
   }),
 });
 
+/** Astro Content Collections のエクスポート定義 */
 export const collections = { article };

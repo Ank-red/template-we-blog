@@ -56,6 +56,6 @@ bun run preview
 ## 4. ブランチ・PR・配備運用
 
 - **統合ブランチ運用**: `prime` への直接コミット／push は禁止。日常の変更は `develop` へ集約し、全検証ゲート（`check`・`test`・`build`）通過後に `origin/develop` へ push し、`develop` → `prime` の Pull Request を発行する。
-- **配備**: `prime` への push でプレビュー配備、安定版タグ（`vX.Y.Z`）push 時のみ本番配備（`.github/workflows/deploy.yml`）。
+- **配備**: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) により、`prime` またはタグ（`vX.Y.Z`）の push 時にリリース判定の上でプレリリースはプレビュー環境へ、安定版は本番環境へ配備する。
 - **共通規約**: ローカル並列配置時のみ `../ankred-handler-one/COMMON_AGENTS.md` および `../ankred-handler-one/standards/stack-svelte-ts.md` を参照する。
 - **コミット接頭辞**: `Add:` / `Change:` / `Fix:` / `Remove:` / `Dev:` の 5 種のみを使用し、ユーザーから見た変化を平易な日本語で記載する。

@@ -2,7 +2,8 @@
 import { ArticleDetailView } from "@ankred/we-blog";
 import { getArticleList, getArticlePaths } from "@ankred/we-blog/astro";
 import { getAdjacentPosts, getRelatedArticles } from "@ankred/we-blog/core";
-import { render, type CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import siteThemeConfig from "../../../content/site-theme.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 

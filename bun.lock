@@ -13,7 +13,7 @@
         "svelte": "^5.63.0",
       },
       "devDependencies": {
-        "@ankred/toolkit-dev": "^1.4.1",
+        "@ankred/toolkit-dev": "^1.5.0",
         "@astrojs/check": "^0.9.12",
         "@types/bun": "^1.5.0",
         "knip": "^6.58.0",
@@ -23,9 +23,9 @@
     },
   },
   "packages": {
-    "@ankred/toolkit-dev": ["@ankred/toolkit-dev@1.4.1", "", { "bin": { "ank-dev": "cli.ts", "ank-verify": "src/verify.ts", "ank-context": "src/context.ts", "ank-release": "src/release.ts", "toolkit-dev": "cli.ts", "ank-changelog": "src/changelog.ts", "ank-ci-release": "src/ciRelease.ts", "ank-architecture": "src/architecture.ts", "ank-release-notes": "src/releaseNotes.ts" } }, "sha512-NZnWtR6AM1bHIY76k8FGE28Ecm3PbDM5Fhfcdq+tBWVB/nfNvn4YxMOprN+yKddtBCWXiGwkoA47hGNXzqJsKw=="],
+    "@ankred/toolkit-dev": ["@ankred/toolkit-dev@1.5.0", "", { "bin": { "ank-dev": "cli.ts", "ank-fmt": "src/fmt.ts", "ank-check": "src/check.ts", "ank-files": "src/files.ts", "ank-verify": "src/verify.ts", "ank-context": "src/context.ts", "ank-release": "src/release.ts", "toolkit-dev": "cli.ts", "ank-changelog": "src/changelog.ts", "ank-ci-release": "src/ciRelease.ts", "ank-architecture": "src/architecture.ts", "ank-release-notes": "src/releaseNotes.ts" } }, "sha512-UcohVP3Q+M4h00fm57JI2HQOm1YgwHWjTvp36Itux2pD4YJd0Ep4JSb/IfqJP6UlueghjmCmOi1M/v9xeh/Cqg=="],
 
-    "@ankred/we-blog": ["@ankred/we-blog@github:Ank-red/we-blog#fb937b0", { "dependencies": { "beercss": "^5.0.3" }, "peerDependencies": { "@astrojs/svelte": "^9.1.6", "astro": "^7.5.2", "svelte": "^5.61.1", "typescript": "^6.0.3" } }, "Ank-red-we-blog-fb937b0", "sha512-O52DPv99Wwz5Rf7JsnsdbgtbzFOcBF3aDcK5G72iFB140Bbzip1JwQBojcHyujyIrJSGcrxw88IodegdvGiLIw=="],
+    "@ankred/we-blog": ["@ankred/we-blog@github:Ank-red/we-blog#445f45d", { "dependencies": { "beercss": "^5.0.4" }, "peerDependencies": { "@astrojs/svelte": "^9.1.6", "astro": "^7.5.3", "svelte": "^5.61.1", "typescript": "^6.0.3" } }, "Ank-red-we-blog-445f45d", "sha512-iFdlBW9Km/tY1YcbzUnwtBmyXFVnVxYgPZUZp4t0NSOyLzFNEdpDIiGX9SxDcCtsPW9iq1qmJvd40txaRMJaOQ=="],
 
     "@astrojs/astro2tsx": ["@astrojs/astro2tsx@0.1.6", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.3", "@emnapi/runtime": "2.0.0-beta.3", "@napi-rs/wasm-runtime": "1.2.7" } }, "sha512-dbGUIf6YyX7Rba7pdspLMfixXGz0+0jlcs490FJjeupJHKjACC4kFBpPPSBAUbpCNVuZomr9u1/4F0vNCrHmZQ=="],
 

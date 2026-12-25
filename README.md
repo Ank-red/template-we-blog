@@ -49,7 +49,7 @@ draft: false
 
 ## 公開する（Cloudflare Pages）
 
-`prime` ブランチへの push でプレビュー環境へ、安定版タグ（`vX.Y.Z`）の push で本番環境へ配備します（[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)）。
+`prime` ブランチまたはタグ（`vX.Y.Z`）の push 時に [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) が実行され、プレリリースはプレビュー環境へ、安定版は本番環境へ配備します。
 
 1. Cloudflare Pages にプロジェクトを作成します（名前は既定でリポジトリ名。変える場合はリポジトリ変数 `CLOUDFLARE_PAGES_PROJECT` に設定します）。
 2. リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を登録します。
@@ -58,14 +58,14 @@ Secrets が未設定の間は配備をスキップします。
 
 ## 開発コマンド
 
-| コマンド              | 内容                                 |
-| :-------------------- | :----------------------------------- |
-| `bun run dev`         | 開発サーバーを起動する               |
-| `bun run build`       | `dist/` へ静的サイトを出力する       |
-| `bun run preview`     | 出力したサイトを手元で確認する       |
-| `bun run check`       | 型チェックと自動整形                 |
-| `bun test`            | テスト                               |
-| `bun run release:pre` | プレリリース版へバージョンを更新する |
+| コマンド              | 内容                                                                 |
+| :-------------------- | :------------------------------------------------------------------- |
+| `bun run dev`         | 開発サーバーを起動する                                               |
+| `bun run build`       | `dist/` へ静的サイトを出力する                                       |
+| `bun run preview`     | 出力したサイトを手元で確認する                                       |
+| `bun run check`       | 型チェックと自動整形                                                 |
+| `bun test`            | テスト                                                               |
+| `bun run release pre` | プレリリース版へバージョンを更新する（`--no-push` で push を省略可） |
 
 ## ライセンス
 

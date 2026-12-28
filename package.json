@@ -1,6 +1,6 @@
 {
   "name": "template-we-blog",
-  "version": "1.0.0",
+  "version": "1.0.1-pre.1",
   "private": true,
   "description": "We-Blog（@ankred/we-blog）で静的ブログを始めるための Astro テンプレート",
   "homepage": "https://github.com/Ank-red/template-we-blog",

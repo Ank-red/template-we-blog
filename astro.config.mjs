@@ -6,4 +6,9 @@ export default defineConfig({
   site: siteMeta.siteUrl,
   output: "static",
   integrations: [svelte()],
+  vite: {
+    css: {
+      transformer: "lightningcss",
+    },
+  },
 });

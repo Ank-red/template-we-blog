@@ -1,18 +1,22 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "types": ["bun"],
     "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleDetection": "force",
+    "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true,
+    "noUncheckedSideEffectImports": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    "types": ["bun"],
+    "verbatimModuleSyntax": true
   },
   "include": [
     ".astro/types.d.ts",
+    "astro.config.mjs",
     "src/**/*",
-    "tests/**/*",
-    "astro.config.mjs"
+    "tests/**/*"
   ],
-  "exclude": ["node_modules", "dist", ".worktrees"]
+  "exclude": [".worktrees", "dist", "node_modules"]
 }

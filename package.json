@@ -1,23 +1,22 @@
 {
   "name": "template-we-blog",
-  "appTitle": "We-Blog Template",
-  "private": true,
   "version": "1.0.0",
-  "type": "module",
+  "private": true,
   "description": "We-Blog（@ankred/we-blog）で静的ブログを始めるための Astro テンプレート",
-  "author": {
-    "name": "ANKRED",
-    "url": "https://ank.red"
-  },
   "homepage": "https://github.com/Ank-red/template-we-blog",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Ank-red/template-we-blog.git"
-  },
   "bugs": {
     "url": "https://github.com/Ank-red/template-we-blog/issues"
   },
   "license": "GPL-3.0-only",
+  "author": {
+    "name": "ANKRED",
+    "url": "https://ank.red"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ank-red/template-we-blog.git"
+  },
+  "type": "module",
   "scripts": {
     "dev": "bun --bun astro dev",
     "build": "bun --bun astro build",
@@ -27,11 +26,6 @@
     "test": "bun test",
     "changelog": "ank-changelog",
     "release": "ank-release"
-  },
-  "toolkitDev": {
-    "release": {
-      "changelogFile": "README/CHANGELOG.md"
-    }
   },
   "dependencies": {
     "@ankred/we-blog": "github:Ank-red/we-blog#prime",
@@ -48,5 +42,11 @@
     "knip": "^6.58.0",
     "typescript": "^6.0.3",
     "wrangler": "^4.177.0"
+  },
+  "appTitle": "We-Blog Template",
+  "toolkitDev": {
+    "release": {
+      "changelogFile": "README/CHANGELOG.md"
+    }
   }
 }

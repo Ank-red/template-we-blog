@@ -1,10 +1,6 @@
 ---
 import "beercss/dist/cdn/beer.min.css";
-import {
-  buildReaderThemeInitScript,
-  buildSeoMeta,
-  normalizeSiteThemeConfig,
-} from "@ankred/we-blog/core";
+import { resolvePageHeadContext } from "@ankred/we-blog/core";
 import type {
   WeBlogArticleEntry,
   WeBlogSiteThemeConfig,
@@ -21,15 +17,14 @@ interface Props {
 }
 
 const { title, article } = Astro.props;
-const seo = buildSeoMeta(siteMeta, article);
-const pageTitle = title && !article ? `${title} | ${siteMeta.title}` : seo.title;
-// JSON の値はそのまま信用せず、正規化して不正な値を既定値に置き換える
-const siteTheme = normalizeSiteThemeConfig(
-  siteThemeConfig as Partial<WeBlogSiteThemeConfig>,
-);
-const readerThemeInitScript = buildReaderThemeInitScript({
-  defaultMode: siteTheme.mode,
-});
+// JSON の値はそのまま信用せず、共通ヘッド解決関数で正規化とメタ情報を一元生成する
+const { pageTitle, seo, siteTheme, readerThemeInitScript } =
+  resolvePageHeadContext({
+    siteMeta,
+    siteTheme: siteThemeConfig as Partial<WeBlogSiteThemeConfig>,
+    ...(title !== undefined ? { title } : {}),
+    ...(article !== undefined ? { article } : {}),
+  });
 ---
 
 <!doctype html>
